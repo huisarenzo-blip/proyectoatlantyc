@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <title>Atlantic City | Gestión</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="login-screen" id="login-screen" hidden>
+    <form class="login-card" id="login-form">
+      <div class="login-brand"><span class="brand-mark">♦</span><strong>ATLANTIC CITY</strong></div>
+      <p class="eyebrow" id="login-eyebrow">ACCESO ADMINISTRATIVO</p>
+      <h1 id="login-title">Iniciar sesión</h1>
+      <p class="login-description" id="login-description">Ingresa tus datos para acceder al panel.</p>
+      <label class="login-field">
+        Correo electrónico
+        <input class="input" id="login-email" name="email" type="email" autocomplete="email" required>
+      </label>
+      <label class="login-field">
+        Contraseña
+        <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="login-error" id="login-error" hidden></p>
+      <button class="button button-gold login-button" type="submit">Ingresar</button>
+    </form>
+  </section>
+
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">♦</span><span><strong>ATLANTIC CITY</strong><small>Gestión de clientes</small></span></div>
+      <p class="nav-caption">MENÚ PRINCIPAL</p>
+      <nav class="main-nav" id="main-nav">
+        <button class="nav-link active" data-page="dashboard">Inicio</button>
+        <button class="nav-link" data-page="customers">Clientes</button>
+        <button class="nav-link" data-page="promotions">Promociones</button>
+        <button class="nav-link" data-page="interactions">Reclamos y observaciones</button>
+        <button class="nav-link" data-page="reports">Reportes</button>
+      </nav>
+      <div class="sidebar-bottom"><span>♠ Atlantic City</span><small>Administración</small></div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menú">☰</button>
+        <div><span class="topbar-brand">Atlantic City</span><span class="crumb-separator">/</span><strong id="page-crumb">Inicio</strong></div>
+        <div class="topbar-user">
+          <span class="user-label" id="user-label">Panel administrativo</span>
+          <button class="logout-button" id="logout-button" type="button">Salir</button>
+        </div>
+      </header>
+      <section class="content" id="page-content"></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="record-modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-header">
+        <div><p class="eyebrow">ATLANTIC CITY</p><h2 id="modal-title">Registro</h2></div>
+        <button class="close-button" type="button" data-close aria-label="Cerrar">×</button>
+      </header>
+      <form id="record-form">
+        <div class="modal-fields" id="modal-fields"></div>
+        <footer class="modal-actions" id="modal-actions">
+          <button class="button button-light" type="button" data-close>Cancelar</button>
+          <button class="button button-gold" type="submit">Guardar</button>
+        </footer>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="app-toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
